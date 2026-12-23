@@ -30,4 +30,6 @@ bool movePlayer(Player& player, float deltaTime)
     player.position.x += direction.x * player.speed * deltaTime;
     player.position.y += direction.y * player.speed * deltaTime;
 
+    return true;
+
 }
