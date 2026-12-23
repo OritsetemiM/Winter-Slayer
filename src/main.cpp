@@ -1,5 +1,8 @@
 #include "raylib.h"
 #include <math.h>
+#include "types.hpp"
+#include "player.hpp"
+#include <iostream>
 
 int main() {
     const int screenWidth = 1280;
@@ -7,15 +10,15 @@ int main() {
 
     InitWindow(screenWidth, screenHeight, "Winter Slayer");
 
+    float deltaTime = 0.0;
+    Player player;
     // Store the position for the both of the squares
-    Vector2 deltaRectangle = { (float)screenWidth, (float)screenHeight/2 };
     Vector2 frameSquare = { (float)screenWidth/2, (float)screenHeight/2 };
 
     Vector2 radius = { 40.0f, 40.0f };
-    const float speed = 30.0f;
 
     Camera2D camera = { 0 };
-    camera.target = {deltaRectangle.x + 40.0f, deltaRectangle.y + 40.0f};
+    camera.target = {player.position.x + 40.0f, player.position.y + 40.0f};
     camera.zoom = 1.0f;
     camera.offset = {GetRenderWidth()/2.0f, GetRenderHeight()/2.0f};
 
@@ -23,24 +26,11 @@ int main() {
 
     while (!WindowShouldClose()) {
 
-        if (IsKeyDown(KEY_W))
-        {
-            deltaRectangle.y -= GetFrameTime()*6.0f*speed; //go up
-        }
-        if (IsKeyDown(KEY_S))
-        {
-            deltaRectangle.y += GetFrameTime()*6.0f*speed; //go up
-        }
-        if (IsKeyDown(KEY_A))
-        {
-            deltaRectangle.x -= GetFrameTime()*6.0f*speed; //go up
-        }
-         if (IsKeyDown(KEY_D))
-        {
-            deltaRectangle.x += GetFrameTime()*6.0f*speed; //go up
-        }
+        deltaTime = GetFrameTime();
 
-        camera.target = {deltaRectangle.x + 30.0f, deltaRectangle.y + 30.0f};
+        movePlayer(player,deltaTime);
+        if(movePlayer) std::cout<<"Moving"<<std::endl;
+        camera.target = {player.position.x + 30.0f, player.position.y + 30.0f};
 
 
         camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove()*0.1f));
@@ -58,7 +48,7 @@ int main() {
             ClearBackground(DARKGRAY);
             BeginMode2D(camera);
 
-                DrawRectangleV(deltaRectangle,radius, RED);
+                DrawRectangleV(player.position,player.size, RED);
                 DrawRectangleV(frameSquare,radius,BLUE);
 
             EndMode2D();

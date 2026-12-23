@@ -23,6 +23,7 @@ FetchContent_MakeAvailable(raylib)
 # Add each new .cpp file to this list
 add_executable(game
   src/main.cpp
+  src/player.cpp
 )
 target_link_libraries(game PRIVATE raylib)
 
