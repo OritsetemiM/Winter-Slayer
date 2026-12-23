@@ -2,6 +2,7 @@
 #include <math.h>
 #include "types.hpp"
 #include "player.hpp"
+#include "enemy.hpp"
 #include <iostream>
 
 int main() {
@@ -9,13 +10,15 @@ int main() {
     const int screenHeight = 720;
 
     InitWindow(screenWidth, screenHeight, "Winter Slayer");
-
     float deltaTime = 0.0;
+    //player and enemy
     Player player;
-    // Store the position for the both of the squares
-    Vector2 frameSquare = { (float)screenWidth/2, (float)screenHeight/2 };
+    Enemy enemy;
 
-    Vector2 radius = { 40.0f, 40.0f };
+    enemy.position.x += 500;
+    enemy.position.y += 500;
+    // Store the position for the both of the squares
+
 
     Camera2D camera = { 0 };
     camera.target = {player.position.x + 40.0f, player.position.y + 40.0f};
@@ -29,7 +32,7 @@ int main() {
         deltaTime = GetFrameTime();
 
         movePlayer(player,deltaTime);
-        if(movePlayer) std::cout<<"Moving"<<std::endl;
+        followPlayer(enemy,player.position,deltaTime);
         camera.target = {player.position.x + 30.0f, player.position.y + 30.0f};
 
 
@@ -49,7 +52,7 @@ int main() {
             BeginMode2D(camera);
 
                 DrawRectangleV(player.position,player.size, RED);
-                DrawRectangleV(frameSquare,radius,BLUE);
+                DrawRectangleV(enemy.position,enemy.size,BLUE);
 
             EndMode2D();
  
