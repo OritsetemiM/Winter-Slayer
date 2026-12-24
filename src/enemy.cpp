@@ -26,28 +26,31 @@ bool followPlayer(Enemy& enemy, const Vector2& playerPos, float deltaTime)
 
 Vector2 randomCoordGen(const Vector2 &playerPos)
 {
-    // 1. Seed the generator using a hardware random device
-  static std::mt19937 gen(std::random_device{}());
 
-    // 2. Define the inclusive range [min, max]
+    // 1. Define the inclusive range [min, max]
     float min = 0.0;
     float max = 360.0;
     std::uniform_real_distribution<> distr(min, max);
 
-    // 3. Generate the random number in radians
-    float distance = 500;
+    // 2. Generate the random number in radians
+    const float spawnDistance = 500;
 
-    float randomAngle = distr(gen) * DEG2RAD;
+    float randomAngle = distr(getRandomGenerator()) * DEG2RAD;
 
-    float xCoord = cosf(randomAngle) * distance;
-    float yCoord = sinf(randomAngle) * distance;
+    float xCoord = cosf(randomAngle) * spawnDistance;
+    float yCoord = sinf(randomAngle) * spawnDistance;
 
-    
-
-    
+   
     Vector2 randomPosition = {playerPos.x + xCoord,playerPos.y + yCoord};
     
 
     return randomPosition;
 
+}
+
+void spawnEnemy(std::vector<Enemy> &enemies, const Vector2 &playerPos)
+{
+    Enemy newEnemy;
+    newEnemy.position = randomCoordGen(playerPos);
+    enemies.push_back(newEnemy);
 }

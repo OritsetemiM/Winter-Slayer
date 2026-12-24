@@ -29,6 +29,14 @@ add_executable(game
 )
 target_link_libraries(game PRIVATE raylib)
 
+add_executable(tests
+  tests/test_main.cpp
+  src/enemy.cpp        # the .cpp files you want to test, use your real names
+  src/player.cpp
+)
+target_include_directories(tests PRIVATE src)
+target_link_libraries(tests PRIVATE raylib)
+
 # Turn on warnings for our code only
 if(MSVC)
   target_compile_options(game PRIVATE /W4)
