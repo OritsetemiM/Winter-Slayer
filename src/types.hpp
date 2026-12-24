@@ -13,5 +13,5 @@ struct Enemy
 {
     Vector2 position = {0,0};
     Vector2 size = {30,30};
-    float speed = 100.0f;
+    float speed = 80.0f;
 };
