@@ -19,16 +19,17 @@ int main() {
     Gamescreen currentScreen = LOGO;
 
     float deltaTime = 0.0;
-    //player and enemy
+    //player 
     Player player;
-    Enemy enemy;
-    Enemy enemy2;
-    enemy.position.x += 500;
-    enemy.position.y += 500;
 
-    enemy2.position.x = 1000;
-    enemy2.position.y += 1000;
-    // Store the position for the both of the squares
+    //Enemies and Spawns****************************************
+    std::vector<Enemy> enemies;
+    float minSpawnTime = 0.0f;
+    float maxSpawnTime = 0.01f;
+    float spawnTimer = 1.0f;
+    int maxEnemies = 5;
+    //Enemies and Spawns****************************************
+
 
     Vector2 randomPos = {0,0};
 
@@ -63,11 +64,25 @@ int main() {
             case GAMEPLAY:
             {
                 deltaTime = GetFrameTime();
+                spawnTimer -= deltaTime;//subtract in seconds
 
-        movePlayer(player,deltaTime);
-        followPlayer(enemy,player.position,deltaTime);
-        followPlayer(enemy2,player.position,deltaTime);
-        camera.target = {player.position.x + 30.0f, player.position.y + 30.0f};
+                if(spawnTimer <= 0.0f)
+                {
+                    if(enemies.size()<maxEnemies)
+                    {
+                        spawnEnemy(enemies,player.position);
+                        spawnTimer = randomTime(minSpawnTime,maxSpawnTime);
+                    }
+
+                }
+                movePlayer(player,deltaTime);
+
+                for (Enemy& enemy : enemies)
+                {
+                    followPlayer(enemy, player.position, GetFrameTime());
+                }
+
+                camera.target = {player.position.x + 30.0f, player.position.y + 30.0f};
 
 
                 camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove()*0.1f));
@@ -86,12 +101,6 @@ int main() {
                     currentScreen = LOGO;
                 }
             }
-        }
-        if(IsKeyPressed(KEY_X))
-        {
-            randomPos = randomCoordGen(player.position);
-            enemy2.position.x = randomPos.x;
-            enemy2.position.y = randomPos.y;
         }
 
         BeginDrawing();
@@ -115,11 +124,11 @@ int main() {
                 {
                     BeginMode2D(camera);
 
-                DrawRectangleV(player.position,player.size, RED);
-                DrawRectangleV(enemy.position,enemy.size,BLUE);
-                DrawRectangleV(enemy2.position,enemy.size,WHITE);
-                DrawText(TextFormat("%lf, %lf", randomPos.x,randomPos.y),10,10,50,WHITE);
-
+                    DrawRectangleV(player.position,player.size, RED);
+                    for (const Enemy& enemy : enemies)
+                    {
+                        DrawRectangleV(enemy.position, enemy.size, GREEN);
+                    }
 
                     EndMode2D();
                 }break;

@@ -7,10 +7,10 @@ inline std::mt19937& getRandomGenerator()
     return gen;
 }
 
-inline int randomTime(const int min, const int max)
+inline float randomTime(const float min, const float max)
 {
-    std::uniform_int_distribution<> distr(min, max);
-    int randomTime = distr(getRandomGenerator());
+    std::uniform_real_distribution<> distr(min, max);
+    float randomTime = distr(getRandomGenerator());
 
     return randomTime;
 
