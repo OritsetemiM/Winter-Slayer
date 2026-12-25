@@ -71,11 +71,11 @@ int main() {
 
                 if(spawnTimer <= 0.0f)
                 {
-                    if(enemies.size()<maxEnemies)
+                    if(enemies.size() < maxEnemies)
                     {
                         spawnEnemy(enemies,player.position);
                         spawnTimer = randomTime(minSpawnTime,maxSpawnTime);
-                        player.playerHB.size.x -= 1;
+                        // player.playerHB.size.x -= 1;
                     }
 
                 }
