@@ -33,3 +33,17 @@ bool movePlayer(Player& player, float deltaTime)
     return true;
 
 }
+
+void healthBar(const Vector2 &position, HealthBar& hb, float health, float maxHealth)
+{
+
+    hb.position = {position.x,position.y-20};
+
+    if(health != maxHealth)//not full health bar
+    {
+       int ratio = health/maxHealth;
+       hb.size.x *= ratio; // from 1 to 0
+    }
+    
+    
+}
