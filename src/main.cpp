@@ -25,9 +25,9 @@ int main() {
     //Enemies and Spawns****************************************
     std::vector<Enemy> enemies;
     float minSpawnTime = 0.0f;
-    float maxSpawnTime = 0.01f;
-    float spawnTimer = 1.0f;
-    int maxEnemies = 5;
+    float maxSpawnTime = 0.00001f;
+    float spawnTimer = 0.0001f;
+    int maxEnemies = 20000;
     //Enemies and Spawns****************************************
 
 
@@ -63,6 +63,11 @@ int main() {
 
             case GAMEPLAY:
             {
+                if(IsKeyPressed(KEY_Q))
+                {
+                    currentScreen = MENU;
+                }
+
                 deltaTime = GetFrameTime();
                 spawnTimer -= deltaTime;//subtract in seconds
 
