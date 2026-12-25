@@ -25,8 +25,8 @@ int main() {
     //Enemies and Spawns****************************************
     std::vector<Enemy> enemies;
     float minSpawnTime = 0.0f;
-    float maxSpawnTime = 0.00001f;
-    float spawnTimer = 0.0001f;
+    float maxSpawnTime = 0.01f;
+    float spawnTimer = 0.1f;
     int maxEnemies = 20000;
     //Enemies and Spawns****************************************
 
@@ -63,12 +63,10 @@ int main() {
 
             case GAMEPLAY:
             {
-                if(IsKeyPressed(KEY_Q))
-                {
-                    currentScreen = MENU;
-                }
 
+                
                 deltaTime = GetFrameTime();
+                //spawning
                 spawnTimer -= deltaTime;//subtract in seconds
 
                 if(spawnTimer <= 0.0f)
@@ -77,19 +75,25 @@ int main() {
                     {
                         spawnEnemy(enemies,player.position);
                         spawnTimer = randomTime(minSpawnTime,maxSpawnTime);
+                        player.playerHB.size.x -= 1;
                     }
 
                 }
-                movePlayer(player,deltaTime);
+                //spawning
 
+                //enemies
                 for (Enemy& enemy : enemies)
                 {
                     followPlayer(enemy, player.position, GetFrameTime());
                 }
+                //enemies
 
+
+                //player****
+                movePlayer(player,deltaTime);
+                healthBar(player.position, player.playerHB, player.health, player.maxHealth);
+                //player**
                 camera.target = {player.position.x + 30.0f, player.position.y + 30.0f};
-
-
                 camera.zoom = expf(logf(camera.zoom) + ((float)GetMouseWheelMove()*0.1f));
 
                 if (camera.zoom > 3.0f) camera.zoom = 3.0f;
@@ -130,6 +134,7 @@ int main() {
                     BeginMode2D(camera);
 
                     DrawRectangleV(player.position,player.size, RED);
+                    DrawRectangleV(player.playerHB.position,player.playerHB.size, BLUE);
                     for (const Enemy& enemy : enemies)
                     {
                         DrawRectangleV(enemy.position, enemy.size, GREEN);
