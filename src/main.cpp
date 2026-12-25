@@ -25,8 +25,8 @@ int main() {
     //Enemies and Spawns****************************************
     std::vector<Enemy> enemies;
     float minSpawnTime = 0.0f;
-    float maxSpawnTime = 0.00001f;
-    float spawnTimer = 0.0001f;
+    float maxSpawnTime = 0.01f;
+    float spawnTimer = 0.1f;
     int maxEnemies = 20000;
     //Enemies and Spawns****************************************
 
@@ -75,6 +75,7 @@ int main() {
                     {
                         spawnEnemy(enemies,player.position);
                         spawnTimer = randomTime(minSpawnTime,maxSpawnTime);
+                        player.playerHB.size.x -= 1;
                     }
 
                 }
