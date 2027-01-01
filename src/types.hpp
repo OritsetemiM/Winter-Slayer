@@ -17,9 +17,6 @@ struct Player
     HealthBar playerHB;
     float maxHealth = 100.0f;
     float health = 100.0f;
-
-
-
 };
 
 struct Enemy
@@ -29,4 +26,11 @@ struct Enemy
     float speed = 80.0f;
 };
 
-
+struct Projectile
+{
+    Vector2 projectilePosition = {0,0};
+    Vector2 velocity;
+    Vector2 size = {10,10};
+    float lifetime = 3.0f;
+    bool active = true;
+};

@@ -25,6 +25,7 @@ add_executable(game
   src/main.cpp
   src/player.cpp
   src/enemy.cpp
+  src/projectile.cpp
 
 )
 target_link_libraries(game PRIVATE raylib)
@@ -33,6 +34,7 @@ add_executable(tests
   tests/test_main.cpp
   src/enemy.cpp        # the .cpp files you want to test, use your real names
   src/player.cpp
+  src/projectile.cpp
 )
 target_include_directories(tests PRIVATE src)
 target_link_libraries(tests PRIVATE raylib)

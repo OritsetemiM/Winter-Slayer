@@ -4,6 +4,7 @@
 #include "player.hpp"
 #include "enemy.hpp"
 #include <iostream>
+#include "projectile.hpp"
 typedef enum Gamescreen {LOGO = 0, MENU, GAMEPLAY} Gamescreen;
 
 int main() {
@@ -29,6 +30,11 @@ int main() {
     float spawnTimer = 0.1f;
     int maxEnemies = 20000;
     //Enemies and Spawns****************************************
+
+    //projectiles
+    std::vector<Projectile> projectiles;
+    Vector2 playerCenter = {0};
+    //projectiles
 
 
     Vector2 randomPos = {0,0};
@@ -85,9 +91,27 @@ int main() {
                 for (Enemy& enemy : enemies)
                 {
                     followPlayer(enemy, player.position, GetFrameTime());
+                    checkProjectileHit(projectiles, enemy);
                 }
                 //enemies
 
+
+                //projectiles
+                if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+                {
+                    playerCenter = {player.position.x + player.size.x/2, player.position.y + player.size.y/2};
+                    spawnProjectile(projectiles,playerCenter,GetScreenToWorld2D(GetMousePosition(), camera));
+                }
+                updateProjectile(projectiles, deltaTime);
+               
+                std::erase_if(enemies, [&](Enemy& enemy) {
+                    return checkProjectileHit(projectiles, enemy);
+                });
+
+                std::erase_if(projectiles, [](const Projectile& p) {
+                    return !p.active || p.lifetime <= 0;
+                });
+                //projectiles
 
                 //player****
                 movePlayer(player,deltaTime);
@@ -138,6 +162,11 @@ int main() {
                     for (const Enemy& enemy : enemies)
                     {
                         DrawRectangleV(enemy.position, enemy.size, GREEN);
+                    }
+
+                    for(const Projectile& projectile : projectiles)
+                    {
+                        DrawCircleV(projectile.projectilePosition, 10, YELLOW);
                     }
 
                     EndMode2D();
